@@ -29,12 +29,10 @@ Edit `src/dircolors.in`, then build locally:
 ./build.sh   # tinty sync + gen-templates.sh + tinty build
 ```
 
-`build.sh` builds against the upstream tinted-theming schemes plus the
-`[[schemes.extras]]` in [`tinty.toml`](tinty.toml), such as
-[tinted-colortemplate](https://github.com/jfishe/tinted-colortemplate)'s
-solarized8. It uses that config and its own data dir (`.cache/tinty`), not
-your personal tinty setup. It rebuilds `dircolors/` from scratch, so removed
-schemes disappear. (`tinty build .` alone reads only the upstream schemes.)
+`build.sh` builds against the upstream tinted-theming schemes, using
+[`tinty.toml`](tinty.toml) and its own data dir (`.cache/tinty`), not your
+personal tinty setup. It rebuilds `dircolors/` from scratch, so removed schemes
+disappear.
 
 Commit and push `src/`, `templates/`, and `dircolors/`. The
 [update workflow](.github/workflows/update.yml) runs the same `build.sh` with the
